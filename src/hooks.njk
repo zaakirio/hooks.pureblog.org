@@ -1,0 +1,58 @@
+---
+layout: base.njk
+title: Hooks
+description: Browse all community-contributed hooks for Pure Blog.
+permalink: /hooks/
+---
+
+<h1>Hooks</h1>
+
+{% if collections.hooks.length %}
+
+{% set allHooks = [] %}
+{% for hook in collections.hooks %}
+  {% for h in hook.data.hooks %}
+    {% if h not in allHooks %}
+      {% set allHooks = allHooks.concat([h]) %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  {% for hookName in allHooks | sort %}
+  <button class="filter-btn" data-filter="{{ hookName }}"><code>{{ hookName }}</code></button>
+  {% endfor %}
+</div>
+
+{% for hook in collections.hooks %}
+<div class="card" data-hooks="{{ hook.data.hooks | join(' ') }}">
+  <h2><a href="{{ hook.url }}">{{ hook.data.title }}</a></h2>
+  <p class="author">by {{ hook.data.author }}</p>
+  <p>{{ hook.data.description }}</p>
+  <p>
+    <strong>Hook{{ 's' if hook.data.hooks.length > 1 }}:</strong>
+    {% for h in hook.data.hooks %}<code class="hook-name">{{ h }}</code>{% if not loop.last %} {% endif %}{% endfor %}
+  </p>
+</div>
+{% endfor %}
+
+<script>
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card[data-hooks]');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        card.hidden = filter !== 'all' && !card.dataset.hooks.includes(filter);
+      });
+    });
+  });
+</script>
+
+{% else %}
+<p>No hooks submitted yet. <a href="/submit/">Be the first!</a></p>
+{% endif %}

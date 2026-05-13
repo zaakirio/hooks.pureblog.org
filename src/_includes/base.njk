@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.url != '/' %}{{ title }} - {% endif %}{{ site.title }}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="/"><span class="logo blue"><span class="pure">PUREBLOG</span><span class="service">HOOKS</span></span></a></h1>
+    <p class="tagline">{{ site.tagline }}</p>
+    <nav class="site-nav">
+      <ul>
+        <li><a href="/"{% if page.url == '/' %} class="current"{% endif %}>Home</a></li>
+        <li><a href="/hooks/"{% if page.url == '/hooks/' %} class="current"{% endif %}>Hooks</a></li>
+        <li><a href="/submit/"{% if page.url == '/submit/' %} class="current"{% endif %}>Submit</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+  <footer>
+    <p>&copy; {{ year }} {{ site.title }}</p>
+  </footer>
+
+</body>
+</html>

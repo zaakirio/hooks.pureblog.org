@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+
+<h1>{{ title }}</h1>
+<p>
+  <strong>Author:</strong> {% if author_url %}<a href="{{ author_url }}">{{ author }}</a>{% else %}{{ author }}{% endif %}&ensp;|&ensp;
+  <strong>Hook{{ 's' if hooks.length > 1 }}:</strong>
+  {% for h in hooks %}<code class="hook-name">{{ h }}</code>{% if not loop.last %} {% endif %}{% endfor %}
+</p>
+
+{{ content | safe }}
+
+<p><a class="button" href="/hooks/">&larr; Back to all hooks</a></p>
