@@ -17,12 +17,17 @@ Automatically syndicates posts using a `notes` layout to your Mastodon account w
 
 <p class="notice warning">⚠️ If your site's source code is publicly available, make sure your Mastodon token isn't.</p>
 
+<p class="notice warning">⚠️ <strong>Duplicate Hook Functions:</strong> PHP does not allow declaring the same function twice. If you are combining this with another hook that also uses <code>on_post_published</code>, you must merge the logic under a single <code>on_post_published</code> function rather than pasting the function declaration again, otherwise PHP will throw a fatal error and display a blank page.</p>
+
 ```php
 define('MASTODON_INSTANCE', 'https://your.mastodon.instance');
 define('MASTODON_TOKEN',    'your-access-token');
 
-function mastodon_upload_image(string $filePath): ?string
+function mastodon_upload_media(string $filePath): ?string
 {
+    if (!extension_loaded('curl')) {
+        return null;
+    }
     $ch = curl_init(MASTODON_INSTANCE . '/api/v1/media');
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
@@ -40,6 +45,10 @@ function mastodon_upload_image(string $filePath): ?string
 
 function on_post_published(string $slug): void
 {
+    if (!extension_loaded('curl')) {
+        return;
+    }
+
     $post = get_post_by_slug($slug);
     if (!$post || ($post['layout'] ?? '') !== 'notes') {
         return;
@@ -51,15 +60,15 @@ function on_post_published(string $slug): void
 
     $mediaIds  = [];
     $urlPrefix = base_path();
-    preg_match_all('/<img[^>]+src=["\']([^"\']+)["\']/', $html, $matches);
-    foreach ($matches[1] as $src) {
+    preg_match_all('/<(img|video)[^>]+src=["\']([^"\']+)["\']/', $html, $matches);
+    foreach ($matches[2] as $src) {
         $urlPath = $src;
         if ($urlPrefix !== '' && str_starts_with($urlPath, $urlPrefix)) {
             $urlPath = substr($urlPath, strlen($urlPrefix));
         }
         $fsPath = PUREBLOG_BASE_PATH . '/' . ltrim($urlPath, '/');
         if (is_file($fsPath)) {
-            $id = mastodon_upload_image($fsPath);
+            $id = mastodon_upload_media($fsPath);
             if ($id !== null) {
                 $mediaIds[] = $id;
             }
