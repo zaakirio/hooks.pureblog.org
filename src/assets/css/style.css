@@ -44,7 +44,10 @@ html[data-theme="light"] {
         --accent-bg-color: var(--accent-bg-dark);
         color-scheme: dark;
     }
-    :root {--red: #ff8a80; }
+
+    :root {
+        --red: #ff8a80;
+    }
 }
 
 * {
@@ -52,7 +55,8 @@ html[data-theme="light"] {
     border-radius: 0 !important;
 }
 
-html, body {
+html,
+body {
     height: 100%;
 }
 
@@ -96,7 +100,8 @@ footer {
     border-top: 1px solid var(--border-color);
 }
 
-header, footer,
+header,
+footer,
 main h1 {
     margin-bottom: 2rem;
 }
@@ -143,13 +148,20 @@ h6 {
     font-size: 0.96rem;
 }
 
-h1,h2,h3,h4,h5,h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
     margin-bottom: 1rem;
     overflow-wrap: break-word;
     text-wrap: balance;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     line-height: 1.1;
 }
 
@@ -273,6 +285,10 @@ p.post-archive-view time {
     margin: 2.5rem 0;
 }
 
+.notice code {
+    color: var(--text-color);
+}
+
 p.tagline {
     margin: -1rem 0 1.5rem 0;
 }
@@ -308,7 +324,9 @@ p.tagline {
     }
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
     font: inherit;
     padding: 0.5rem;
     width: 100%;
@@ -319,7 +337,8 @@ textarea {
     max-width: 100%;
 }
 
-button, a.button {
+button,
+a.button {
     cursor: pointer;
     background: var(--accent-color);
     color: var(--bg-color);
@@ -332,7 +351,8 @@ button, a.button {
     text-decoration: none;
 }
 
-button:hover, a.button:hover {
+button:hover,
+a.button:hover {
     background-color: var(--text-color);
 }
 
@@ -340,12 +360,13 @@ figure {
     margin: 0;
 }
 
-figcaption, img + em {
-  display: block;
-  font-style: normal;
-  text-align: center;
-  font-size: 1rem;
-  margin-top: -1.5rem;
+figcaption,
+img+em {
+    display: block;
+    font-style: normal;
+    text-align: center;
+    font-size: 1rem;
+    margin-top: -1.5rem;
 }
 
 main img,
@@ -398,38 +419,57 @@ pre[class*="language-"] {
     font-style: italic;
 }
 
-.token.keyword { color: #a626a4; }
+.token.keyword {
+    color: #a626a4;
+}
 
 .token.tag,
-.token.deleted { color: #e45649; }
+.token.deleted {
+    color: #e45649;
+}
 
 .token.boolean,
 .token.constant,
-.token.number { color: #0184bb; }
+.token.number {
+    color: #0184bb;
+}
 
 .token.string,
 .token.char,
 .token.attr-value,
 .token.inserted,
-.token.regex { color: #50a14f; }
+.token.regex {
+    color: #50a14f;
+}
 
 .token.function,
 .token.class-name,
-.token.builtin { color: #c18401; }
+.token.builtin {
+    color: #c18401;
+}
 
 .token.variable,
-.token.attr-name { color: #986801; }
+.token.attr-name {
+    color: #986801;
+}
 
 .token.operator,
 .token.url,
-.token.symbol { color: #4078f2; }
+.token.symbol {
+    color: #4078f2;
+}
 
 .token.important,
-.token.bold { font-weight: bold; }
+.token.bold {
+    font-weight: bold;
+}
 
-.token.italic { font-style: italic; }
+.token.italic {
+    font-style: italic;
+}
 
 @media (prefers-color-scheme: dark) {
+
     code[class*="language-"],
     pre[class*="language-"] {
         color: #abb2bf;
@@ -437,33 +477,49 @@ pre[class*="language-"] {
 
     .token.comment,
     .token.prolog,
-    .token.cdata { color: #5c6370; }
+    .token.cdata {
+        color: #5c6370;
+    }
 
-    .token.keyword { color: #c678dd; }
+    .token.keyword {
+        color: #c678dd;
+    }
 
     .token.tag,
-    .token.deleted { color: #e06c75; }
+    .token.deleted {
+        color: #e06c75;
+    }
 
     .token.boolean,
     .token.constant,
-    .token.number { color: #56b6c2; }
+    .token.number {
+        color: #56b6c2;
+    }
 
     .token.string,
     .token.char,
     .token.attr-value,
     .token.inserted,
-    .token.regex { color: #98c379; }
+    .token.regex {
+        color: #98c379;
+    }
 
     .token.function,
     .token.class-name,
-    .token.builtin { color: #e6c07b; }
+    .token.builtin {
+        color: #e6c07b;
+    }
 
     .token.variable,
-    .token.attr-name { color: #d19a66; }
+    .token.attr-name {
+        color: #d19a66;
+    }
 
     .token.operator,
     .token.url,
-    .token.symbol { color: #61aeee; }
+    .token.symbol {
+        color: #61aeee;
+    }
 }
 
 code {
@@ -474,7 +530,8 @@ code {
     font-size: 1rem;
 }
 
-h2 code, h3 code {
+h2 code,
+h3 code {
     font-size: 90%;
 }
 
@@ -518,15 +575,15 @@ summary {
     word-break: break-all;
 }
 
-details[open] > summary + * {
+details[open]>summary+* {
     margin-top: 0;
 }
 
-details[open] > summary {
+details[open]>summary {
     margin-bottom: 0.5rem;
 }
 
-details[open] > :last-child {
+details[open]> :last-child {
     margin-bottom: 0;
 }
 
@@ -536,7 +593,7 @@ table {
     margin: 1.5rem 0;
 }
 
-figure > table {
+figure>table {
     width: max-content;
     margin: 0;
 }
@@ -595,8 +652,8 @@ input[type="radio"] {
     width: min-content;
 }
 
-input[type="checkbox"] + label,
-input[type="radio"] + label {
+input[type="checkbox"]+label,
+input[type="radio"]+label {
     display: inline-block;
 }
 
@@ -640,6 +697,7 @@ input[type="radio"]:checked::after {
 
 /* Makes input fields wider on smaller screens */
 @media only screen and (max-width: 720px) {
+
     textarea,
     select,
     input {
@@ -741,87 +799,87 @@ hr {
 
 /* Iosevka font */
 @font-face {
-  font-family: "Iosevka";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url("https://cdn.kevquirk.com/iosevka/webfont/subset-regular.woff2") format("woff2"),
-       url("https://cdn.kevquirk.com/iosevka/webfont/subset-regular.woff") format("woff");
+    font-family: "Iosevka";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400;
+    src: url("https://cdn.kevquirk.com/iosevka/webfont/subset-regular.woff2") format("woff2"),
+        url("https://cdn.kevquirk.com/iosevka/webfont/subset-regular.woff") format("woff");
 }
 
 @font-face {
-  font-family: "Iosevka";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url("https://cdn.kevquirk.com/iosevka/webfont/subset-bold.woff2") format("woff2"),
-       url("https://cdn.kevquirk.com/iosevka/webfont/subset-bold.woff") format("woff");
+    font-family: "Iosevka";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 700;
+    src: url("https://cdn.kevquirk.com/iosevka/webfont/subset-bold.woff2") format("woff2"),
+        url("https://cdn.kevquirk.com/iosevka/webfont/subset-bold.woff") format("woff");
 }
 
 @font-face {
-  font-family: "Iosevka";
-  font-style: italic;
-  font-display: swap;
-  font-weight: 400;
-  src: url("https://cdn.kevquirk.com/iosevka/webfont/subset-italic.woff2") format("woff2"),
-       url("https://cdn.kevquirk.com/iosevka/webfont/subset-italic.woff") format("woff");
+    font-family: "Iosevka";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 400;
+    src: url("https://cdn.kevquirk.com/iosevka/webfont/subset-italic.woff2") format("woff2"),
+        url("https://cdn.kevquirk.com/iosevka/webfont/subset-italic.woff") format("woff");
 }
 
 @font-face {
-  font-family: "Iosevka";
-  font-style: italic;
-  font-display: swap;
-  font-weight: 700;
-  src: url("https://cdn.kevquirk.com/iosevka/webfont/subset-bolditalic.woff2") format("woff2"),
-       url("https://cdn.kevquirk.com/iosevka/webfont/subset-bolditalic.woff") format("woff");
+    font-family: "Iosevka";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 700;
+    src: url("https://cdn.kevquirk.com/iosevka/webfont/subset-bolditalic.woff2") format("woff2"),
+        url("https://cdn.kevquirk.com/iosevka/webfont/subset-bolditalic.woff") format("woff");
 }
 
 :root {
-  --font-stack: "Iosevka", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-  --grey: #333;
-  --blue: #0d47a1;
+    --font-stack: "Iosevka", ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    --grey: #333;
+    --blue: #0d47a1;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --grey: #DCDCDC;
-    --blue: #88C0D0;
-  }
+    :root {
+        --grey: #DCDCDC;
+        --blue: #88C0D0;
+    }
 }
 
 /* Logo */
 .logo {
-  color: var(--accent);
-  border: 3px solid currentColor;
-  font-weight: bold;
+    color: var(--accent);
+    border: 3px solid currentColor;
+    font-weight: bold;
 }
 
 .pure,
 .service {
-  padding: 0 0.5rem;
+    padding: 0 0.5rem;
 }
 
 .service {
-  background: var(--accent);
-  color: var(--bg-color);
+    background: var(--accent);
+    color: var(--bg-color);
 }
 
 .logo.blue {
-  --accent: var(--blue);
+    --accent: var(--blue);
 }
 
 /* Nav overrides */
 .site-nav a {
-  padding: 0.25rem 0.5rem;
-  font-size: 1.3rem;
-  text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    font-size: 1.3rem;
+    text-transform: uppercase;
 }
 
 .site-nav a:hover,
 .site-nav a.current {
-  text-decoration: none;
-  background: var(--accent-color);
-  color: var(--bg-color);
+    text-decoration: none;
+    background: var(--accent-color);
+    color: var(--bg-color);
 }
 
 .button-row {
