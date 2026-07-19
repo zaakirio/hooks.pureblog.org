@@ -6,7 +6,7 @@ description: How to submit your Pure Blog hook to the library.
 
 # Submit a Hook
 
-Have a hook you'd like to share? Submit a pull request to the [Codeberg repository](https://codeberg.org/kevquirk/hooks.pureblog.org).
+Have a hook you'd like to share? Submit a pull request to the [GitHub repository](https://github.com/kevquirk/hooks.pureblog.org).
 
 ## How to submit
 
